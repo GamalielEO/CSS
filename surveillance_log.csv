@@ -1,0 +1,86 @@
+Timestamp,Event Type,Details
+2026-03-10 07:33:16,System Startup,N/A
+2026-03-10 07:33:39,System Startup,N/A
+2026-03-10 07:38:07,No Face Detected,N/A
+2026-03-10 07:38:07,No Face Detected,N/A
+2026-03-10 10:08:00,System Startup,N/A
+2026-03-10 10:08:21,System Startup,N/A
+2026-03-10 10:20:19,System Startup,N/A
+2026-03-10 10:20:31,System Startup,N/A
+2026-03-10 10:29:09,System Startup,N/A
+2026-03-10 10:39:46,System Startup,N/A
+2026-03-10 11:05:42,System Startup,N/A
+2026-03-10 11:10:32,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_110739_279651.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:10:38,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_110734_817379.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:10:49,Unknown User Detected,1 unknown face(s) detected.
+2026-03-10 11:10:51,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111050_223363.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:10:53,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111051_870826.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:10:53,Unknown User Detected,1 unknown face(s) detected.
+2026-03-10 11:10:55,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111054_170175.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:10:57,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:10:58,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111056_139919.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:00,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111059_023806.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:00,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111057_768246.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:02,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111100_777085.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:02,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_110745_862667.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:03,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111100_839590.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:04,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:11:05,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111102_675493.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:06,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_110742_655272.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:06,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111104_042559.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:10,Recognition Error,"OpenCV(4.12.0) /io/opencv/modules/objdetect/src/cascadedetect.hpp:46: error: (-215:Assertion failed) 0 <= scaleIdx && scaleIdx < (int)scaleData->size() in function 'getScaleData'
+"
+2026-03-10 11:11:13,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:11:22,Recognition Error,Length of values (25) does not match length of index (27)
+2026-03-10 11:11:23,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:23,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:32,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:40,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:41,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111140_388155.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:45,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:46,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:49,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:11:51,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111149_629305.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:52,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111151_429335.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:11:58,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:12:00,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111158_602723.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:12:01,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_110748_078078.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:12:03,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:12:05,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:12:07,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111203_933748.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:12:09,Recognition Error,Length of values (27) does not match length of index (29)
+2026-03-10 11:12:14,Unknown User Detected,1 unknown face(s) detected.
+2026-03-10 11:12:22,Unknown User Detected,1 unknown face(s) detected.
+2026-03-10 11:12:23,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:12:29,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:12:39,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:12:46,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:12:54,Unknown User Detected,1 unknown face(s) detected. Seen with: Divine Gamaliel.
+2026-03-10 11:12:55,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:12:55,Unknown User Detected,2 unknown face(s) detected.
+2026-03-10 11:12:57,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111255_619139.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:13:02,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:03,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111302_278435.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:13:11,Unknown User Detected,2 unknown face(s) detected.
+2026-03-10 11:13:13,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:14,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:19,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:29,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:30,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:34,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:47,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:49,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111347_623348.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:13:50,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111349_457712.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:13:58,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:13:59,Unknown User Detected,1 unknown face(s) detected. Seen with: Divine Gamaliel.
+2026-03-10 11:14:00,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:14:00,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:14:03,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111400_933710.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:14:04,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111401_105492.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:14:06,No Face Detected,Face could not be detected in temp_uploads/frame_20260310_111404_797080.jpg.Please confirm that the picture is a face photo or consider to set enforce_detection param to False.
+2026-03-10 11:14:13,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:14:17,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:14:20,Unknown User Detected,1 unknown face(s) detected. Seen with: Divine Gamaliel.
+2026-03-10 11:14:20,Recognized User,Name: Divine Gamaliel
+2026-03-10 11:14:32,Unknown User Detected,1 unknown face(s) detected. Seen with: Divine Gamaliel.
+2026-03-10 11:14:33,Recognized User,Name: Divine Gamaliel

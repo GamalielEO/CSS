@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Registration - GuardianAI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #1a1c24;
+            --light-bg: #282a36;
+            --accent-color: #00aaff;
+            --text-color: #f8f8f2;
+            --subtle-text: #bd93f9;
+        }
+
+        body { background-color: var(--dark-bg); color: var(--text-color); }
+        .navbar { background-color: var(--light-bg) !important; }
+        .card { background-color: var(--light-bg); border: 1px solid #44475a; }
+        .card-header { background-color: #44475a; border-bottom: 1px solid var(--dark-bg); font-weight: bold; }
+        video { width: 100%; border-radius: 5px; border: 1px solid #44475a; }
+        .thumbnail-gallery { display: flex; flex-wrap: wrap; gap: 10px; min-height: 110px; }
+        .thumbnail { width: 100px; height: 100px; border-radius: 5px; border: 2px solid var(--accent-color); object-fit: cover; }
+        .form-control, .form-select { background-color: #44475a; color: var(--text-color); border-color: #6272a4; }
+        .form-control:focus, .form-select:focus { background-color: #44475a; color: var(--text-color); border-color: var(--accent-color); box-shadow: 0 0 0 0.25rem rgba(0, 170, 255, 0.25); }
+        .form-label { color: var(--subtle-text); }
+        .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .child-form-section { border-left: 3px solid var(--accent-color); padding-left: 15px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/dashboard"><i class="bi bi-shield-check"></i> GuardianAI</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4">Register a Family</h1>
+        <div class="row">
+            <div class="col-md-5 mb-4">
+                <div class="card h-100">
+                    <div class="card-header"><i class="bi bi-camera-video-fill"></i> Live Camera</div>
+                    <div class="card-body text-center">
+                        <video id="video" playsinline autoplay muted></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                        <p class="text-muted mt-2">Position face in the center for best results.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7 mb-4">
+                <form id="registration-form">
+                    <!-- Parent Section -->
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-person-fill"></i> Parent / Guardian Details</div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="parent-name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="parent-name" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="parent-email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="parent-email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="parent-phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="parent-phone">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="parent-api-key" class="form-label">CallMeBot API Key</label>
+                                <input type="text" class="form-control" id="parent-api-key" placeholder="Get this from the CallMeBot website" required>
+                            </div>
+                            <label class="form-label">Capture Images</label>
+                            <div id="parent-thumbnail-gallery" class="thumbnail-gallery bg-dark p-2 rounded mb-2"></div>
+                            <button type="button" class="btn btn-secondary capture-btn" data-target="parent"><i class="bi bi-camera"></i> Capture Parent Image</button>
+                        </div>
+                    </div>
+
+                    <!-- Children Section -->
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-people-fill"></i> Children Details</div>
+                        <div class="card-body">
+                            <div id="children-container">
+                                <!-- Child form sections will be injected here -->
+                            </div>
+                            <button type="button" id="add-child-btn" class="btn btn-outline-light"><i class="bi bi-plus-circle"></i> Add Child</button>
+                        </div>
+                    </div>
+                    
+                    <div id="alert-container" class="mt-4"></div>
+                    <button type="submit" class="btn btn-primary w-100 mt-4 p-3">Register Family</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const form = document.getElementById('registration-form');
+        const alertContainer = document.getElementById('alert-container');
+        
+        let familyData = {
+            parent: { name: '', email: '', phone: '', apiKey: '', images: [] },
+            children: []
+        };
+        let childCounter = 0;
+
+        async function startCamera() {
+            try {
+                video.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+            } catch (err) {
+                showAlert('Could not access camera. Please grant permission.', 'danger');
+            }
+        }
+
+        document.addEventListener('click', event => {
+            if (event.target.classList.contains('capture-btn')) {
+                const targetType = event.target.dataset.target;
+                const childIndex = event.target.dataset.index;
+                captureImage(targetType, childIndex);
+            }
+        });
+
+        function captureImage(targetType, childIndex) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+            const thumb = document.createElement('img');
+            thumb.src = dataUrl;
+            thumb.classList.add('thumbnail');
+
+            if (targetType === 'parent') {
+                familyData.parent.images.push(dataUrl);
+                document.getElementById('parent-thumbnail-gallery').appendChild(thumb);
+            } else if (targetType === 'child' && familyData.children[childIndex]) {
+                familyData.children[childIndex].images.push(dataUrl);
+                document.getElementById(`child-thumbnail-gallery-${childIndex}`).appendChild(thumb);
+            }
+        }
+
+        document.getElementById('add-child-btn').addEventListener('click', () => {
+            const childIndex = childCounter++;
+            familyData.children[childIndex] = { name: '', images: [] };
+
+            const childHtml = `
+                <div class="child-form-section" id="child-section-${childIndex}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-3">Child ${childIndex + 1}</h5>
+                        <button type="button" class="btn-close btn-close-white remove-child-btn" data-index="${childIndex}"></button>
+                    </div>
+                    <div class="mb-3">
+                        <label for="child-name-${childIndex}" class="form-label">Child's Full Name</label>
+                        <input type="text" class="form-control child-name-input" data-index="${childIndex}" required>
+                    </div>
+                    <label class="form-label">Capture Images</label>
+                    <div id="child-thumbnail-gallery-${childIndex}" class="thumbnail-gallery bg-dark p-2 rounded mb-2"></div>
+                    <button type="button" class="btn btn-secondary capture-btn" data-target="child" data-index="${childIndex}"><i class="bi bi-camera"></i> Capture Child Image</button>
+                </div>`;
+            document.getElementById('children-container').insertAdjacentHTML('beforeend', childHtml);
+        });
+
+        document.getElementById('children-container').addEventListener('click', event => {
+            if (event.target.classList.contains('remove-child-btn')) {
+                const childIndex = event.target.dataset.index;
+                document.getElementById(`child-section-${childIndex}`).remove();
+                delete familyData.children[childIndex]; // Use delete for sparse arrays
+            }
+        });
+        
+        function dataURLtoFile(dataurl, filename) {
+            let arr = dataurl.split(','), mime = arr[0].match(/:(.*?);/)[1],
+                bstr = atob(arr[1]), n = bstr.length, u8arr = new Uint8Array(n);
+            while(n--){
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new File([u8arr], filename, {type:mime});
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            familyData.parent.name = document.getElementById('parent-name').value;
+            familyData.parent.email = document.getElementById('parent-email').value;
+            familyData.parent.phone = document.getElementById('parent-phone').value;
+            familyData.parent.apiKey = document.getElementById('parent-api-key').value;
+
+            document.querySelectorAll('.child-name-input').forEach(input => {
+                const index = input.dataset.index;
+                if(familyData.children[index]) { 
+                    familyData.children[index].name = input.value;
+                }
+            });
+
+            const validChildren = familyData.children.filter(c => c && c.name && c.images.length > 0);
+
+            if (!familyData.parent.name || !familyData.parent.email || !familyData.parent.apiKey) {
+                return showAlert('Parent name, email, and API key are required.', 'warning');
+            }
+            if (familyData.parent.images.length === 0) {
+                return showAlert('At least one image for the parent is required.', 'warning');
+            }
+
+            const formData = new FormData();
+            formData.append('parent_name', familyData.parent.name);
+            formData.append('parent_email', familyData.parent.email);
+            formData.append('parent_phone', familyData.parent.phone);
+            formData.append('parent_api_key', familyData.parent.apiKey);
+            
+            familyData.parent.images.forEach((dataUrl, i) => {
+                const filename = `parent_${i}_${new Date().getTime()}.jpg`;
+                const imageFile = dataURLtoFile(dataUrl, filename);
+                formData.append('parent_images', imageFile);
+            });
+
+            formData.append('children_data', JSON.stringify(validChildren.map(c => ({name: c.name}))));
+
+            validChildren.forEach((child, childIndex) => {
+                child.images.forEach((dataUrl, imgIndex) => {
+                    const filename = `child_${childIndex}_${imgIndex}_${new Date().getTime()}.jpg`;
+                    const imageFile = dataURLtoFile(dataUrl, filename);
+                    formData.append(`child_${childIndex}_images`, imageFile);
+                });
+            });
+
+            showAlert('Registering family... Please wait.', 'info');
+
+            try {
+                const url = `/api/register-family?t=${new Date().getTime()}`;
+                const response = await fetch(url, { method: 'POST', body: formData });
+                const result = await response.json();
+
+                if (response.ok) {
+                    showAlert('Family registered successfully!', 'success');
+                    form.reset();
+                    document.getElementById('parent-thumbnail-gallery').innerHTML = '';
+                    document.getElementById('children-container').innerHTML = '';
+                    familyData = { parent: { name: '', email: '', phone: '', apiKey: '', images: [] }, children: [] };
+                    childCounter = 0;
+                } else {
+                    showAlert(`Error: ${result.message}`, 'danger');
+                }
+            } catch (error) {
+                showAlert('A network error occurred. Please try again.', 'danger');
+            }
+        });
+
+        function showAlert(message, type) {
+            alertContainer.innerHTML = `<div class="alert alert-${type}" role="alert">${message}</div>`;
+        }
+
+        startCamera();
+    </script>
+</body>
+</html>

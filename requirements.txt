@@ -1,6 +1,6 @@
-# Dev environment
-pip
-autopep8
-
-# App
 flask
+numpy
+deepface
+werkzeug
+opencv-python-headless
+python-dotenv

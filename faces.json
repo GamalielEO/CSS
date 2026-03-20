@@ -1,0 +1,38 @@
+[
+    {
+        "user_id": "divine_gamaliel",
+        "name": "Divine Gamaliel",
+        "email": "divineremot@gmail.com",
+        "phone": "8060384720",
+        "image_paths": [
+            "uploads/divine_gamaliel/divine_gamaliel_capture_1.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_2.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_3.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_4.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_5.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_6.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_7.jpg",
+            "uploads/divine_gamaliel/divine_gamaliel_capture_8.jpg"
+        ]
+    },
+    {
+        "user_id": "omodibo_gamaliel",
+        "name": "Omodibo Gamaliel",
+        "email": "gamalielerimi@gmail.com",
+        "phone": "8060384720",
+        "image_paths": [
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_1.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_2.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_3.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_4.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_5.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_6.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_7.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_8.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_9.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_10.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_11.jpg",
+            "uploads/omodibo_gamaliel/omodibo_gamaliel_capture_12.jpg"
+        ]
+    }
+]
